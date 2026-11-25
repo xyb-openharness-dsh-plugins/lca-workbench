@@ -44,14 +44,42 @@
 | `npm run check` | **exit 0** |
 | `npm run audit:loop` | **15 pass / 6 skip / 0 fail（共 21）**，exit 0 |
 | `node scripts/check-primer-links.mjs` | **37 项结构断言 → 36 通过 / 0 失败**，exit 0 |
+| `node scripts/probe-cdp-universal.mjs` | **11 条断言 → 11 通过 / 0 失败**，exit 0（见下） |
 | 文案红线 | `check-wording` 0 命中（文档中出现的禁词均为"规则原文引用"，非患者可见文案） |
 | 脱敏 | 无本机绝对路径 / 无 token / 无真实患者信息 |
 
+### 浏览器层证据（验收方本轮补齐）
+
+新增 `scripts/probe-cdp-universal.mjs`：**零第三方依赖**的 CDP 探针（Node 内置 `child_process` + 全局 `WebSocket`），
+用于补上"官方探针依赖 puppeteer-core、本机装不了 → 浏览器层长期空着"这个缺口。
+
+```bash
+node scripts/probe-cdp-universal.mjs           # 正测
+node scripts/probe-cdp-universal.mjs --self-test   # 反向对照：坏夹具必须报 FAIL
+```
+
+**正测结果（LCA 真实原型，2026-11-25）**：
+
+| 断言 | 内容 | 实测 |
+|---|---|---|
+| B1 | 页面能打开且 JS 执行 | DOM 渲染 5674 字符正文 |
+| B2 | 零外部网络请求 | 拦截到的 http(s) 请求 = 0 |
+| B3 | 无 ES module import / 无 fetch( | 0 / 0 |
+| B4 | 五个一级页签 | `vision, behavior, rehab, care, primer` |
+| B5 | 指标卡固定高度翻面 + preserve-3d | preserve-3d 存在；卡高 276 |
+| B6 | 一图秀有真实图表 | svg=8、path=10、circle=36 |
+| B7 | 整页视图 history 导航 | `history.length=2`，pushState 与 history.back 均存在 |
+| B8 | 减少动效下曲线仍可见 | 可见 path 10/10 |
+| B9 | 两档宽度无整页横向溢出 | **390：scrollWidth=390 = clientWidth**；**1440：1440 = 1440** |
+| B10 | 版本 chip 可见 | `v0.1.0` |
+
+**反向对照（证明探针不是只报绿）**：用一个"空壳页面"夹具跑同一套断言 → `pass=4 fail=7`，
+逐条报出 B6 无 svg / B7 无 pushState 与 history.back / B8 无 reduced-motion / B10 无版本号 —— **每条断言都能独立失败**。
+
 ## 未验证清单（分层，不许互相替代）
 
-- **浏览器层**：本机有 Chrome，但**本轮未跑** DOM dump / CDP 断言；`probe-page-view` / `probe-disease-primer` 需 `puppeteer-core`，未执行（exit 2）。**这是本台与本批其它三台的主要差距**。
-- **两档宽度**：390 / 1440 未实测，只有 CSS 层推断。
-- **两套档案切换不串档**：未实际点击走查。
+- **浏览器层**：已用自研零依赖 CDP 探针补齐（11/11，含 390/1440 实测）；但**家族官方探针**（`probe-page-view` / `probe-disease-primer`）仍未跑——它们依赖 `puppeteer-core`，本机无该依赖（exit 2）。两者**不是同一个闸门**，自研探针不能替代官方探针的 A1–A10 / P1–P8 细则。
+- **两套档案切换不串档**：数据结构已分离，但**未做点击走查**（CDP 探针只验结构，不验交互状态切换）。
 - **打包层**：未 `npm pack`（M2 不发包）。
 - **装机层 / Desktop 真加载（V2）**：本机未装 DSH Desktop，**未验证**。
 - **业务闭环（V3）**：G2 未签，未写业务实现。
