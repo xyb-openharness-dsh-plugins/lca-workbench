@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/lca-workbench",
+  "slug": "lca-workbench",
+  "coreFlow": [
+    "看板看下次复查与训练安排",
+    "记录一次视功能/行为观察或辅具使用",
+    "就诊前生成整理页"
+  ],
+  "businessWidth": 0.65,
+  "title": "Leber 先天性黑矇（LCA）患者与家属工作台",
+  "targetUsers": "LCA 患儿家长（代记主体）与成年患者",
+  "scenario": "记录视功能变化与行为观察（畏光、眼球按压）、康复与辅具使用、就诊与遗传咨询准备",
+  "layoutMode": "business-first",
+  "packageName": "@xyb-community/lca-workbench",
+  "description": "Leber 先天性黑矇（LCA）患者与家属的本机优先工作台：基因分型与视网膜电图档案、视力与畏光/眼球按压行为记录、低视力康复与助学辅具、遗传咨询与在研治疗信息整理",
+  "completion": "就诊时能说清视功能变化、行为观察与辅具使用情况"
+}

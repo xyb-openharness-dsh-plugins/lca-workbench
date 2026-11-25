@@ -1,0 +1,3 @@
+- insert:
+    - id: lca-workbench-main
+      name: "@xyb-community/lca-workbench"
