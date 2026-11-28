@@ -1,3 +1,5 @@
 - insert:
-    - id: lca-workbench-main
+    - id: lca-main
       name: "@xyb-community/lca-workbench"
+      config:
+        root: !!js dshHomePath('lca')

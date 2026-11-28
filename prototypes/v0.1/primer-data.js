@@ -10,7 +10,7 @@
  * 来源账本（S 编号）见 research/SOURCES-LEDGER.md；四段正文草稿见 research/PRIMER-DRAFT.md。
  */
 window.DISEASE_PRIMER = {
-  brand: '小曦宝 LcaPal',
+  brand: '小明眸宝 LcaPal',
   name: 'Leber 先天性黑矇',
   en: 'Leber Congenital Amaurosis（LCA）· 遗传性视网膜营养不良谱系中最严重的一端（谱系另一端为早发严重视网膜营养不良 EOSRD）',
   updated: '2026-11-25',
